@@ -24,6 +24,12 @@ MIT for the whole repository, including skill text, references, docs, scripts, t
 
 The skill has no credentials, analytics, or telemetry. The installer and linter use only the Python standard library. Uploaded skills run inside third-party AI tools, so their privacy terms apply.
 
+## Do Claude Desktop and claude.ai update Humanise automatically?
+
+Yes when you install it from the repository marketplace. Add `withkeshav/humanise` with **Add > Add marketplace**, install **Humanise**, and turn on **Sync automatically** if offered. After a new release syncs from GitHub, the plugin updates on your account without another acceptance step. With automatic sync off, use **Check for updates**.
+
+Uploaded copies do not update automatically. A plugin uploaded from a file or skill converted under **My Uploads** has no GitHub source link, so remove the old copy and upload the new file to update. Claude Desktop converts a skill-only ZIP into a minimal My Uploads plugin; use `dist/humanise-plugin.zip` for a manual upload that keeps the authored metadata and eleven subagents.
+
 ## Why is the web edition one file?
 
 Gemini Apps loads only `SKILL.md` reliably. The single-file edition inlines every reference and specialist playbook so the web app has everything it needs without separate files or scripts. There is no lite variant: dropping material would remove guidance these apps cannot load from separate files.
@@ -46,4 +52,4 @@ Keshav Maheshwari, a cyber security and crypto investigation lawyer in Pune, Ind
 
 ## What version is this?
 
-The launch version was `0.1.0`; the current release is `0.1.1`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.
+The launch version was `0.1.0`; the current release is `0.1.2`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.

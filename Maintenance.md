@@ -22,6 +22,9 @@ Generated paths:
 - `skills/humanise/agents/humanise_*.toml`
 - `dist/gemini/humanise/SKILL.md`, `dist/gemini/humanise.zip`, `dist/humanise-prompt.md`
 - `dist/humanise.zip`
+- `dist/humanise-plugin.zip`
+
+`python -B scripts/install.py --gemini --zip` builds both `dist/humanise.zip` and `dist/humanise-plugin.zip`; `--plugin-zip` builds the authored plugin ZIP alone. The plugin ZIP contains only `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`, `skills/humanise/`, the eleven root `agents/*.md` subagents, `README.md`, and `LICENSE` under a single `humanise/` top-level folder. The icon is a square 1024 px PNG under 2 MB; `claude plugin validate .` checks the plugin and icon.
 
 ## Linter verifier
 
@@ -32,13 +35,13 @@ python skills/humanise/scripts/lint.py draft.revised.md --locked-diff draft.md
 python skills/humanise/scripts/lint.py draft.md --allow-term robust --allow-term leverage
 ```
 
-`--locked-diff BEFORE` compares numbers, dates, units, citations, quotes, URLs, and code spans from the before file to the target file and reports added or removed tokens. `--allow-term WORD` ignores a literal stock word or phrase for that run. With `--fail-on-findings`, a changed locked token exits with code 1.
+`--locked-diff BEFORE` compares numbers, dates, units, citations, quotes, URLs, and code spans from the before file to the target file and reports added or removed tokens. `--allow-term WORD` ignores a literal stock word or phrase for that run. With `--fail-on-findings`, a changed locked token exits with code 1. Rhythm findings are review cues, not a quota: keep clear parallel, methods, or procedural runs rather than chopping prose or forcing fragments to break them.
 
 ## Versioning
 
-Public releases start at `0.1.0`; the current release is `0.1.1`. Stay in `0.x` while the skill is tested and improved. Reserve `1.0.0` for the paid-ready milestone, when the skill is good enough that someone is ready to pay. Get maintainer approval for the exact version number before any bump, tag, release, or marketplace submission.
+Public releases start at `0.1.0`; the current release is `0.1.2`. Stay in `0.x` while the skill is tested and improved. Reserve `1.0.0` for the paid-ready milestone, when the skill is good enough that someone is ready to pay. Get maintainer approval for the exact version number before any bump, tag, release, or marketplace submission.
 
-Bump the version in `skills/humanise/SKILL.md`, `.claude-plugin/plugin.json`, `CITATION.cff`, and `CHANGELOG.md` together. Record every public change under `[Unreleased]` in `CHANGELOG.md` in the same commit, then move it to a dated heading on release. Keep the portable `SKILL.md` body at or under 23,500 bytes and under 500 lines, leaving a 500-byte margin below Antigravity's 24,000-byte preload limit.
+Bump the version in `skills/humanise/SKILL.md`, `.claude-plugin/plugin.json`, `CITATION.cff`, and `CHANGELOG.md` together. Record every public change under `[Unreleased]` in `CHANGELOG.md` in the same commit, then move it to a dated heading on release. Keep the portable `SKILL.md` body at or under 23,500 bytes and under 500 lines, leaving a 500-byte margin below Antigravity's 24,000-byte preload limit. Keep the `SKILL.md` description at 500 characters or fewer so Claude Desktop converted uploads do not truncate it, and keep plugin and marketplace descriptions under 500 characters with the author credit and no-detector-evasion stance. Raise `version` in `.claude-plugin/plugin.json` on every release so marketplace and Claude Code updates register.
 
 ## Release
 
@@ -49,6 +52,6 @@ Before every commit or push, check that the changelog, README, INSTALL.md, skill
 3. Commit the changes and tag `vX.Y.Z`.
 4. Push the commit and tag to `withkeshav/humanise`.
 5. Create the GitHub release and attach the current packages.
-6. Tell Gemini Apps and Grok users to upload the new single file.
+6. Tell Gemini Apps and Grok users to upload the new single file, and manual Claude upload users to replace the old uploaded plugin with the new `dist/humanise-plugin.zip`. Claude marketplace users with Sync automatically turned on receive the update after the marketplace syncs.
 
 ZIP files are stored with fixed timestamps, fixed attributes, and POSIX-sorted paths so rebuilds are byte-identical across systems.
