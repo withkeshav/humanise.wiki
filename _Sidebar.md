@@ -1,0 +1,6 @@
+- [Home](Home)
+- [Installation](Installation)
+- [Commands](Commands)
+- [Web apps](Web-apps)
+- [Maintenance](Maintenance)
+- [FAQ](FAQ)
