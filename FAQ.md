@@ -26,7 +26,15 @@ The skill has no credentials, analytics, or telemetry. The installer and linter 
 
 ## Why is the web edition one file?
 
-Gemini Apps loads only `SKILL.md` reliably. The single-file edition inlines every reference and specialist playbook so the web app has everything it needs without separate files or scripts.
+Gemini Apps loads only `SKILL.md` reliably. The single-file edition inlines every reference and specialist playbook so the web app has everything it needs without separate files or scripts. There is no lite variant: dropping material would remove guidance these apps cannot load from separate files.
+
+## Does the installer verify downloads and support removal?
+
+Yes. The shell and PowerShell installers accept a pinned `--ref REF` or `-Ref REF` and optional SHA-256 verification with `--sha256` or `-Sha256`, or `HUMANISE_SHA256`. Updates replace installed copies; use `--backup` or `-Backup` to save the previous copy under `~/.humanise/backups/`. Use `--uninstall` or `-Uninstall` to remove installed copies. See Installation for details.
+
+## Where is the original protocol PDF?
+
+The repository keeps the original protocol as `human-writing-and-integrity-protocol.pdf`. The live source of truth for the skill is `skills/humanise/`; if the two differ, the skill files and README govern.
 
 ## Who made it?
 
@@ -38,4 +46,4 @@ Keshav Maheshwari, a cyber security and crypto investigation lawyer in Pune, Ind
 
 ## What version is this?
 
-The launch version is `0.1.0`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.
+The launch version was `0.1.0`; the current release is `0.1.1`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.

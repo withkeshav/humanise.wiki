@@ -4,7 +4,7 @@ Humanise is a writing and language voice skill, not an audio or speech tool. On 
 
 ## Gemini Apps (web and Mac app)
 
-Gemini Apps loads only `SKILL.md` reliably. Humanise therefore ships a single-file web edition with every reference and specialist playbook inlined.
+Gemini Apps loads only `SKILL.md` reliably. Humanise therefore ships a single-file web edition with every reference and specialist playbook inlined. The single file intentionally includes the full catalogue and all eleven specialist playbooks; a lite edition would drop material Gemini and Grok cannot load from separate reference files, so there is one complete web edition instead of a reduced copy.
 
 1. Download `dist/gemini/humanise/SKILL.md`.
 2. Open [gemini.google.com](https://gemini.google.com), go to **Customize > Skills**, then click **Create > Upload**.

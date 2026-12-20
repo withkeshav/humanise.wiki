@@ -6,6 +6,8 @@ Humanise is a writing and language voice skill by Keshav Maheshwari. It edits no
 
 Humanise gives a draft the writer's own voice. It does not disguise AI-written text, bypass AI detectors, promise a detector score, or act as a humanising service for AI output.
 
+Current release: `0.1.1`. See the repository [README](https://github.com/withkeshav/humanise#readme) for a worked example and [INSTALL.md](https://github.com/withkeshav/humanise/blob/main/INSTALL.md) for full install, backup, and uninstall details.
+
 ## Quick start
 
 - [Installation](Installation)
