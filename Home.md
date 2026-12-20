@@ -6,7 +6,7 @@ Humanise is a writing and language voice skill by Keshav Maheshwari. It edits no
 
 Humanise gives a draft the writer's own voice. It does not disguise AI-written text, bypass AI detectors, promise a detector score, or act as a humanising service for AI output.
 
-Current release: `0.1.2`. See the repository [README](https://github.com/withkeshav/humanise#readme) for a worked example and [INSTALL.md](https://github.com/withkeshav/humanise/blob/main/INSTALL.md) for full install, backup, and uninstall details.
+Current release: `0.1.3`. See the repository [README](https://github.com/withkeshav/humanise#readme) for a worked example, [platforms/README.md](https://github.com/withkeshav/humanise/blob/main/platforms/README.md) for the exact folder or upload file for each app, and [INSTALL.md](https://github.com/withkeshav/humanise/blob/main/INSTALL.md) for full install, backup, and uninstall details.
 
 ## Quick start
 
@@ -18,7 +18,7 @@ Current release: `0.1.2`. See the repository [README](https://github.com/withkes
 
 ## One-line install
 
-For claude.ai, Claude Desktop, and Claude Duet, open **Plugins** (or **Customize > Plugins**), select **Add > Add marketplace**, enter `withkeshav/humanise`, install **Humanise**, and turn on **Sync automatically** if offered. See [Installation](Installation) for manual plugin uploads and other platforms.
+For claude.ai, Claude Desktop, and Claude Duet, open **Plugins** (or **Customize > Plugins**), select **Add > Add marketplace**, enter `withkeshav/humanise`, install **Humanise**, and turn on **Sync automatically** if offered. For Gemini web app, upload the exact `platforms/gemini-web-app/SKILL.md`; Gemini does not accept a repository link. See [Installation](Installation) for manual plugin uploads and other platforms.
 
 macOS or Linux:
 

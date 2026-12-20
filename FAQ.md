@@ -28,7 +28,11 @@ The skill has no credentials, analytics, or telemetry. The installer and linter 
 
 Yes when you install it from the repository marketplace. Add `withkeshav/humanise` with **Add > Add marketplace**, install **Humanise**, and turn on **Sync automatically** if offered. After a new release syncs from GitHub, the plugin updates on your account without another acceptance step. With automatic sync off, use **Check for updates**.
 
-Uploaded copies do not update automatically. A plugin uploaded from a file or skill converted under **My Uploads** has no GitHub source link, so remove the old copy and upload the new file to update. Claude Desktop converts a skill-only ZIP into a minimal My Uploads plugin; use `dist/humanise-plugin.zip` for a manual upload that keeps the authored metadata and eleven subagents.
+Uploaded copies do not update automatically. A plugin uploaded from a file or skill converted under **My Uploads** has no GitHub source link, so remove the old copy and upload the new file to update. Claude Desktop converts a skill-only ZIP into a minimal My Uploads plugin; use `platforms/claude-desktop/humanise-plugin.zip` for a manual upload that keeps the authored metadata and eleven subagents.
+
+## How do I install in Gemini web app or Grok web app?
+
+Gemini and Grok do not import a GitHub link. Open `platforms/README.md` in the repository, go to `platforms/gemini-web-app/` or `platforms/grok-web-app/`, and upload that folder's exact `SKILL.md`. In Gemini, update an existing skill through **More > Replace skill**.
 
 ## Why is the web edition one file?
 
@@ -52,4 +56,4 @@ Keshav Maheshwari, a cyber security and crypto investigation lawyer in Pune, Ind
 
 ## What version is this?
 
-The launch version was `0.1.0`; the current release is `0.1.2`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.
+The launch version was `0.1.0`; the current release is `0.1.3`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.
