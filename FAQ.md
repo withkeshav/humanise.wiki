@@ -6,7 +6,7 @@ Writing voice and language voice: how a writer shapes sentences, rhythm, vocabul
 
 ## Does Humanise humanise AI-written text or help bypass detectors?
 
-No. Humanise gives a draft the writer's own writing voice and checks claims, quotes, and citations for integrity. It does not promise a detector score, does not help disguise AI involvement, and does not strip watermarks or provenance records.
+No. Humanise gives a draft the writer's own writing voice and checks claims, quotes, and citations against supplied sources. It does not promise a detector score, does not help disguise AI involvement, and does not strip provenance or disclosure records.
 
 ## Why is it called Humanise if it is a voice skill?
 
@@ -22,7 +22,7 @@ MIT for the whole repository, including skill text, references, docs, scripts, t
 
 ## Does it collect data?
 
-The skill has no credentials, analytics, or telemetry. The installer and linter use only the Python standard library. Uploaded skills run inside third-party AI tools, so their privacy terms apply.
+The skill has no credentials, analytics, or telemetry. The Python installer, linter, and build scripts use the standard library only. Uploaded skills run inside third-party AI tools, so their privacy terms apply.
 
 ## Do Claude Desktop and claude.ai update Humanise automatically?
 
@@ -40,7 +40,11 @@ Gemini Apps loads only `SKILL.md` reliably. The single-file edition inlines ever
 
 ## Does the installer verify downloads and support removal?
 
-Yes. The shell and PowerShell installers accept a pinned `--ref REF` or `-Ref REF` and optional SHA-256 verification with `--sha256` or `-Sha256`, or `HUMANISE_SHA256`. Updates replace installed copies; use `--backup` or `-Backup` to save the previous copy under `~/.humanise/backups/`. Use `--uninstall` or `-Uninstall` to remove installed copies. See Installation for details.
+Yes. By default the shell and PowerShell installers download the latest published release asset and verify its SHA-256 against the release `SHA256SUMS.txt` before extraction. Pass `--ref REF` or `-Ref REF` to pin a release tag, or `--sha256` or `-Sha256` or `HUMANISE_SHA256` to supply a specific digest. Updates replace installed copies; use `--backup` or `-Backup` to save the previous copy under `~/.humanise/backups/`. Use `--uninstall` or `-Uninstall` to remove installed copies. See Installation for details.
+
+## Can another tool load the repository as a plugin?
+
+The repository root has a portable Agent Plugins 1.1.0 `plugin.json` with `skills/humanise/` in the standard discovery folder. Claude continues to use `.claude-plugin/plugin.json`. The authored `dist/humanise-plugin.zip` includes both manifests. Check your client's plugin documentation for how it loads a local folder or archive.
 
 ## Where is the original protocol PDF?
 
@@ -56,4 +60,4 @@ Keshav Maheshwari, a cyber security and crypto investigation lawyer in Pune, Ind
 
 ## What version is this?
 
-The launch version was `0.1.0`; the current release is `0.1.3`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.
+The launch version was `0.1.0`; the current release is `0.1.4`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.

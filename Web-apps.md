@@ -38,9 +38,13 @@ Claude Duet uses the same Claude account, so the account plugin and its skills c
 
 Updates work this way: after a new release is pushed to GitHub with a higher version in `.claude-plugin/plugin.json`, a synced marketplace picks it up and the plugin updates on your account without another acceptance step. A marketplace with automatic sync off updates when you select **Check for updates**. If the plugin does not appear or an update stalls, remove the marketplace and add it again, and check that an older My Uploads copy with the same name is not installed.
 
-For a manual plugin upload, use `platforms/claude-desktop/humanise-plugin.zip` under **Plugins > Add > Upload plugin** (or [claude.ai/customize/plugins/yours](https://claude.ai/customize/plugins/yours) in the older UI). The archive has a single top-level `humanise/` folder containing `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`, `skills/humanise/`, the eleven root `agents/*.md` subagents, `README.md`, and `LICENSE`. Uploaded copies have no GitHub source link, so remove the old copy and upload the rebuilt ZIP to update.
+For a manual plugin upload, use `platforms/claude-desktop/humanise-plugin.zip` under **Plugins > Add > Upload plugin** (or [claude.ai/customize/plugins/yours](https://claude.ai/customize/plugins/yours) in the older UI). The archive has a single top-level `humanise/` folder containing `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`, the portable Agent Plugins `plugin.json`, `skills/humanise/`, the eleven root `agents/*.md` subagents, `README.md`, and `LICENSE`. Uploaded copies have no GitHub source link, so remove the old copy and upload the rebuilt ZIP to update.
 
 For a skill-only upload, use `dist/humanise.zip` at [claude.ai/customize/skills/yours](https://claude.ai/customize/skills/yours) or under **Plugins > Add > Upload plugin** (previously **Customize > Skills > Add > Upload skill**). Claude Desktop converts that upload into a plugin under **My Uploads**: the skill lands at `skills/humanise/SKILL.md`, while Claude Desktop creates a minimal `.claude-plugin/plugin.json` with only a name and description. The `SKILL.md` description is kept at 500 characters or fewer so the wrapper does not truncate it. The wrapper still lacks root subagents, version metadata, and a repository link, and it does not update automatically. Use it only as a fallback, and upload the new ZIP again to update.
+
+## Portable Agent Plugins clients
+
+The repository root is a portable Agent Plugins 1.1.0 plugin: `plugin.json` declares the official schema and `skills/humanise/` holds the skill. Compatible clients can load the repository folder directly. For a packaged copy, use `dist/humanise-plugin.zip`; it has one top-level `humanise/` folder with the portable `plugin.json`, the Claude manifest, and the skill. Follow your client's plugin documentation for how to load the folder or archive.
 
 ## ChatGPT
 
