@@ -29,7 +29,7 @@ Windows PowerShell:
 irm https://raw.githubusercontent.com/withkeshav/humanise/main/install.ps1 | iex
 ```
 
-The script downloads the latest published release asset from GitHub Releases (`humanise.tar.gz` for shell, `humanise.zip` for PowerShell), verifies its SHA-256 against the release `SHA256SUMS.txt`, and installs it for the current user. It creates the shared folders at `~/.agents/skills/humanise`, `~/.claude/skills/humanise`, and `~/.hermes/skills/humanise`, then adds native folders for tools already present: `~/.config/opencode/skills`, `~/.gemini/config/skills`, `~/.cursor/skills`, and `~/.grok/skills`. When Codex is detected, it also copies the eleven `humanise_*.toml` custom agents to `~/.codex/agents/`. Run the same line again to update. No admin rights, Python, Node, or git are needed. On Windows, `~` means `%USERPROFILE%` in Explorer and `$HOME` in PowerShell.
+The script downloads the latest published release asset from GitHub Releases (`humanise.tar.gz` for shell, `humanise.zip` for PowerShell), verifies its SHA-256 against the release `SHA256SUMS.txt`, and installs it for the current user. It creates the shared folders at `~/.agents/skills/humanise`, `~/.claude/skills/humanise`, and `$HERMES_HOME/skills/humanise` (or `~/.hermes/skills/humanise` on POSIX and `$HOME\AppData\Local\hermes\skills\humanise` on Windows when unset), then adds native folders for tools already present: `~/.config/opencode/skills`, `~/.gemini/config/skills`, `~/.cursor/skills`, and `~/.grok/skills`. When Codex is detected, it also copies the eleven `humanise_*.toml` custom agents to `~/.codex/agents/`. Run the same line again or use `--update` / `-Update` to refresh detected copies. No admin rights, Python, Node, or git are needed. On Windows, `~` means `%USERPROFILE%` in Explorer and `$HOME` in PowerShell.
 
 Cross-agent alternatives:
 
@@ -42,23 +42,29 @@ gh skill install withkeshav/humanise humanise --agent codex --scope user
 
 ## Installer behaviour and trust
 
-- **Version pinning:** `install.sh` accepts `--ref REF`; `install.ps1` accepts `-Ref REF`. Both also read `HUMANISE_REF`. The default is `latest`, which downloads the latest published release asset. Pass a release tag such as `v0.1.4` to pin a release, or `main`, a branch, or a commit hash to use the source archive.
-- **Checksum verification:** release downloads verify against the release `SHA256SUMS.txt` by default before extraction. Pass `--sha256 HASH` to `install.sh`, `-Sha256 HASH` to `install.ps1`, or set `HUMANISE_SHA256` to verify a specific digest instead. Shell installs use `sha256sum`, `shasum`, or `openssl`; Windows uses `Get-FileHash`. A mismatch stops the install before extraction. Source archives from branches or commits verify only when a SHA-256 digest is supplied. If the latest release does not publish checksummed installer assets yet, the installer falls back to the `main` source archive and prints a notice.
+- **Version pinning:** `install.sh` accepts `--ref REF`; `install.ps1` accepts `-Ref REF`. Both also read `HUMANISE_REF`. The default is `latest`, which downloads the latest published release asset. Pass a release tag such as `v0.1.6` to pin a release, or `main`, a branch, or a commit hash to use the source archive.
+- **Checksum verification:** release downloads verify against the release `SHA256SUMS.txt` by default before extraction. Pass `--sha256 HASH` to `install.sh`, `-Sha256 HASH` to `install.ps1`, or set `HUMANISE_SHA256` to verify a specific digest instead. Shell installs use `sha256sum`, `shasum`, or `openssl`; Windows uses `Get-FileHash`. A mismatch stops the install before extraction. Source archives from branches or commits verify only when a SHA-256 digest is supplied. Release asset download failures fail closed. For an old release without installer assets, pass `--allow-source-fallback` or `-AllowSourceFallback`, or set `HUMANISE_ALLOW_SOURCE_FALLBACK=1`, to opt in explicitly to the unverified source archive.
 - **Limits:** there is no GPG signature, signed release attestation, or pinned TLS certificate check. `SHA256SUMS.txt` comes from the same GitHub release, so it catches corrupted or mismatched downloads but does not add an independent trust anchor beyond GitHub TLS. Branch archives and the `main` fallback can change between runs. Local `--source` installs skip downloads and checksums. The Python installer works from a local checkout and downloads nothing.
 - **Updates and local edits:** each run replaces the installed `humanise` folder in every selected target and replaces matching `humanise_*.toml` Codex agents. Local edits inside an installed copy are overwritten and not merged; keep custom changes in a fork or source checkout. Add `--backup` to `install.sh`, `-Backup` to `install.ps1`, or `--backup` to `scripts/install.py` to copy the previous installed folder to `HUMANISE_BACKUP_DIR` or `~/.humanise/backups/` before replacing it.
 - **Uninstall:** `install.sh --uninstall` (or `curl ... | sh -s -- --uninstall`), `install.ps1 -Uninstall`, or `python scripts/install.py --uninstall` removes `humanise` from the same target roots the installer uses and removes only files named `humanise_*.toml` from selected Codex agent folders. Combine with `--all`, `--project`, `--target DIR`, or `--dry-run`. Uninstall leaves `VOICE.md`, other agents, and backup folders alone.
-- **Dry run:** `--dry-run` or `-DryRun` prints the target folders without copying or removing anything.
+- **Dry run:** `--dry-run` or `-DryRun` prints the target folders without copying, removing, or downloading anything.
 
 ## Python installer
 
 ```bash
 python scripts/install.py           # universal folders plus detected native tool folders
 python scripts/install.py --all     # every known user-wide agent folder
+python scripts/install.py --update  # refresh detected copies and Codex agents
 python scripts/install.py --project # .agents/skills, .claude/skills, .grok/skills, and .codex/agents in the current folder
 python scripts/install.py --project --copy # real copies instead of links to .agents/skills
+python scripts/install.py --skip-git-repos # skip covered tool folders inside git repositories
+python scripts/install.py --clean-legacy # remove only legacy Gemini/Antigravity humanise copies
 python scripts/install.py --target DIR
 python scripts/install.py --target DIR --backup
 python scripts/install.py --target DIR --uninstall
+python scripts/install.py --dry-run
+python scripts/install.py --doctor --json
+python scripts/install.py --print-mcp-config opencode
 ```
 
 Python 3.9 or newer is the only requirement. The installer, linter, and package generator use the standard library only. The installed folder is the full portable skill: `SKILL.md`, `LICENSE`, `references/`, `assets/`, `scripts/`, and `agents/`.

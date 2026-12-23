@@ -30,6 +30,26 @@ Later runs read `VOICE.md` first and use it as the writing sample. On the web, `
 
 The skill asks for little before starting. If sources or a writing sample are missing, it makes a usable first pass and marks what it needs with `[CITATION NEEDED: what is missing]` or `[UNVERIFIED: check DOI or URL]`.
 
+## Deterministic tools and plugins
+
+The repository also ships a unified local CLI that works without an AI host:
+
+```bash
+python skills/humanise/scripts/humanise.py doctor
+python skills/humanise/scripts/humanise.py lint draft.md
+python skills/humanise/scripts/humanise.py diff --before before.md --after after.md --level 2
+python skills/humanise/scripts/humanise.py audit --draft draft.md --source source.md
+python skills/humanise/scripts/humanise.py disclose --origin ai-draft --changes "edited section 3"
+python skills/humanise/scripts/humanise.py redline --original in.docx --revised revised.md --out redlined.docx
+python skills/humanise/scripts/humanise.py hygiene draft.md --report-only
+python skills/humanise/scripts/humanise.py metadata paper.docx --json
+python skills/humanise/scripts/humanise.py similarity query-pack --draft draft.md
+python skills/humanise/scripts/humanise.py plugin list --json
+python skills/humanise/scripts/humanise.py mcp
+```
+
+Declarative plugins add glossaries, protected terms, house style, phrase or regex rules, named page modes, and specialist overlays without running code. Use `plugin init`, `plugin verify --json`, `plugin list`, `plugin doctor`, and `plugin profile`, or set `HUMANISE_PLUGIN_DIR`. `--no-plugins` disables all packs for deterministic runs. External Python and MCP extensions use inverted control through `humanise_api.py` and `humanise_mcp.py`; see [PLUGINS.md](https://github.com/withkeshav/humanise/blob/main/PLUGINS.md). No public script makes network requests.
+
 ## Routing and meaning lock
 
 Humanise triages each job before editing and routes it among eleven specialists in three roles:

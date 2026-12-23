@@ -6,7 +6,7 @@ Humanise is a writing and language voice skill by Keshav Maheshwari. It edits no
 
 Humanise gives a draft the writer's own voice. It does not disguise AI-written text, promise a detector score, or act as a humanising service for AI output.
 
-Current release: `0.1.4`. See the repository [README](https://github.com/withkeshav/humanise#readme) for worked examples, [platforms/README.md](https://github.com/withkeshav/humanise/blob/main/platforms/README.md) for the exact folder or upload file for each app, and [INSTALL.md](https://github.com/withkeshav/humanise/blob/main/INSTALL.md) for full install, trust, backup, and uninstall details.
+Current release: `0.1.6`. See the repository [README](https://github.com/withkeshav/humanise#readme) for worked examples, [PLUGINS.md](https://github.com/withkeshav/humanise/blob/main/PLUGINS.md) for declarative packs and extension composition, [platforms/README.md](https://github.com/withkeshav/humanise/blob/main/platforms/README.md) for the exact folder or upload file for each app, and [INSTALL.md](https://github.com/withkeshav/humanise/blob/main/INSTALL.md) for full install, trust, backup, and uninstall details.
 
 ## Quick start
 

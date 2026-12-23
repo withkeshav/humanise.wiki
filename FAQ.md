@@ -40,7 +40,7 @@ Gemini Apps loads only `SKILL.md` reliably. The single-file edition inlines ever
 
 ## Does the installer verify downloads and support removal?
 
-Yes. By default the shell and PowerShell installers download the latest published release asset and verify its SHA-256 against the release `SHA256SUMS.txt` before extraction. Pass `--ref REF` or `-Ref REF` to pin a release tag, or `--sha256` or `-Sha256` or `HUMANISE_SHA256` to supply a specific digest. Updates replace installed copies; use `--backup` or `-Backup` to save the previous copy under `~/.humanise/backups/`. Use `--uninstall` or `-Uninstall` to remove installed copies. See Installation for details.
+Yes. By default the shell and PowerShell installers download the latest published release asset and verify its SHA-256 against the release `SHA256SUMS.txt` before extraction. Release asset download failures fail closed; pass `--allow-source-fallback` or `-AllowSourceFallback` only if you explicitly need an unverified source archive for an old release. Pass `--ref REF` or `-Ref REF` to pin a release tag, or `--sha256` or `-Sha256` or `HUMANISE_SHA256` to supply a specific digest. Updates replace installed copies; use `--backup` or `-Backup` to save the previous copy under `~/.humanise/backups/`. Use `--uninstall` or `-Uninstall` to remove installed copies. See Installation for details.
 
 ## Can another tool load the repository as a plugin?
 
@@ -60,4 +60,4 @@ Keshav Maheshwari, a cyber security and crypto investigation lawyer in Pune, Ind
 
 ## What version is this?
 
-The launch version was `0.1.0`; the current release is `0.1.4`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.
+The launch version was `0.1.0`; the current release is `0.1.6`. Releases move through `0.x` sub-versions until the skill is good enough that someone is ready to pay, which is the `1.0.0` milestone.
