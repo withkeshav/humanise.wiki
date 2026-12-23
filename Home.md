@@ -1,24 +1,26 @@
 # Humanise
 
-Humanise is a writing and language voice skill by Keshav Maheshwari. It edits notes, writer drafts, or AI drafts into clear prose in the writer's own writing voice, checks claims, quotes, and citations against supplied sources, and records AI use for honest disclosure. It never invents facts, names, numbers, or citations.
+Humanise is a writing-voice and integrity skill by Keshav Maheshwari. It edits notes, writer drafts, or AI drafts into clear prose in the writer's own writing voice. It also checks claims, quotes, and citations against supplied sources and records AI use for honest disclosure.
 
-**Voice means writing voice and language voice**: how a writer shapes sentences, rhythm, vocabulary, stance, and emphasis. It does not mean audio, speech, or voice cloning.
+**Voice means writing voice and language voice**: rhythm, vocabulary, stance, and emphasis on the page. It does not mean audio, speech, or voice cloning.
 
-Humanise gives a draft the writer's own voice. It does not disguise AI-written text, promise a detector score, or act as a humanising service for AI output.
+Humanise never invents facts, names, numbers, or citations. It does not disguise AI-written text, promise a detector score, or strip provenance and disclosure records.
 
-Current release: `0.1.6`. See the repository [README](https://github.com/withkeshav/humanise#readme) for worked examples, [PLUGINS.md](https://github.com/withkeshav/humanise/blob/main/PLUGINS.md) for declarative packs and extension composition, [platforms/README.md](https://github.com/withkeshav/humanise/blob/main/platforms/README.md) for the exact folder or upload file for each app, and [INSTALL.md](https://github.com/withkeshav/humanise/blob/main/INSTALL.md) for full install, trust, backup, and uninstall details.
+Current release: `0.1.6`.
 
-## Quick start
+## Start here
 
-- [Installation](Installation)
-- [Commands](Commands)
-- [Web apps](Web-apps)
-- [Maintenance](Maintenance)
-- [FAQ](FAQ)
+- [Installation](Installation): install routes for every supported app.
+- [Commands](Commands): slash commands, CLI tools, and plugins.
+- [Web apps](Web-apps): upload paths for Gemini, Grok, Claude, and ChatGPT.
+- [Maintenance](Maintenance): build, test, and release steps for contributors.
+- [FAQ](FAQ): voice, privacy, updates, licence, and limits.
 
-## One-line install
+## Fast install
 
-For claude.ai, Claude Desktop, and Claude Duet, open **Plugins** (or **Customize > Plugins**), select **Add > Add marketplace**, enter `withkeshav/humanise`, install **Humanise**, and turn on **Sync automatically** if offered. For Gemini web app, upload `platforms/gemini-web-app/SKILL.md`; Gemini does not accept a repository link. See [Installation](Installation) for manual plugin uploads and other platforms.
+For Claude Desktop, claude.ai, Claude Duet, and Cowork, open **Plugins**, choose **Add > Add marketplace**, enter `withkeshav/humanise`, install **Humanise**, and turn on **Sync automatically** if offered.
+
+For Gemini web app, upload `platforms/gemini-web-app/SKILL.md`. For Grok web app, upload `platforms/grok-web-app/SKILL.md`.
 
 macOS or Linux:
 
@@ -32,19 +34,21 @@ Windows PowerShell:
 irm https://raw.githubusercontent.com/withkeshav/humanise/main/install.ps1 | iex
 ```
 
-The one-line installers download the latest published release package and verify its SHA-256 against the release `SHA256SUMS.txt` by default.
-
 ## What it does
 
 1. Gives the draft the writer's writing voice: rhythm, emphasis, vocabulary, and specific detail.
-2. Checks claims, quotes, and citations against the sources you supply and marks what it cannot verify.
+2. Checks claims, quotes, and citations against the sources supplied and marks what it cannot verify.
 3. Adds an AI-use log covering draft origin, sources used, changes, human revision, and an adaptable disclosure sentence.
 
-## What it refuses to do
+## Full documentation
 
-Humanise does not take AI-written text and disguise it as human, does not promise a detector score, does not invent facts or citations, and does not strip provenance or disclosure records.
+- [README](https://github.com/withkeshav/humanise#readme)
+- [Install guide](https://github.com/withkeshav/humanise/blob/main/docs/INSTALL.md)
+- [AI agent install guide](https://github.com/withkeshav/humanise/blob/main/docs/AGENT-INSTALL.md)
+- [Platform files](https://github.com/withkeshav/humanise/blob/main/platforms/README.md)
+- [Plugins](https://github.com/withkeshav/humanise/blob/main/docs/PLUGINS.md)
 
-## Author
+## Author and licence
 
 Keshav Maheshwari is a cyber security and crypto investigation lawyer in Pune, India, who writes about using AI well.
 
@@ -52,6 +56,4 @@ Keshav Maheshwari is a cyber security and crypto investigation lawyer in Pune, I
 - X: https://x.com/withkeshav
 - GitHub: https://github.com/withkeshav
 
-## Licence
-
-MIT. See the repository LICENSE file.
+MIT. See the repository [LICENSE](https://github.com/withkeshav/humanise/blob/main/LICENSE).
