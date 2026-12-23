@@ -49,7 +49,7 @@ Detailed guides live in `docs/`: `INSTALL.md`, `PLUGINS.md`, `AGENT-INSTALL.md`,
 
 ## Versioning and releases
 
-Public releases start at `0.1.0`. The current release is `0.1.6`. Stay in `0.x` until the skill is ready for `1.0.0`. Get maintainer approval for the exact version number before any bump, tag, release, or marketplace submission.
+Public releases start at `0.1.0`. The current release is `0.1.7`. Stay in `0.x` until the skill is ready for `1.0.0`. Get maintainer approval for the exact version number before any bump, tag, release, or marketplace submission.
 
 Update version fields together in `config/humanise.json`, `plugin.json`, `skills/humanise/SKILL.md`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `platforms/opencode/plugin/package.json`, `CITATION.cff`, and `CHANGELOG.md`.
 

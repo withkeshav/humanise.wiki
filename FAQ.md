@@ -58,4 +58,4 @@ Keshav Maheshwari, a cyber security and crypto investigation lawyer in Pune, Ind
 
 ## What version is this?
 
-The launch version was `0.1.0`. The current release is `0.1.6`. Releases stay in `0.x` until the skill is good enough for a paid `1.0.0` milestone.
+The launch version was `0.1.0`. The current release is `0.1.7`. Releases stay in `0.x` until the skill is good enough for a paid `1.0.0` milestone.

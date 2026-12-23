@@ -6,7 +6,7 @@ Humanise is a writing-voice and integrity skill by Keshav Maheshwari. It edits n
 
 Humanise never invents facts, names, numbers, or citations. It does not disguise AI-written text, promise a detector score, or strip provenance and disclosure records.
 
-Current release: `0.1.6`.
+Current release: `0.1.7`.
 
 ## Start here
 
